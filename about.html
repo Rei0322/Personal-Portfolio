@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Your Name</title>
+    <meta name="description" content="About Your Name — data science student and aspiring full-stack developer, plus skills and experience." />
+
+    <link rel="stylesheet" href="./base.css?v=26" />
+    <link rel="stylesheet" href="./style.css?v=26" />
+
+    <script>
+      // Mode + theme init — runs before paint to avoid flash.
+      (function () {
+        var mode = 'fun';
+        try {
+          var saved = window.localStorage.getItem('portfolio-mode');
+          if (saved === 'professional' || saved === 'fun') mode = saved;
+        } catch (e) {
+          /* sandboxed/private contexts block storage — default to fun */
+        }
+        // Both sides are locked to light: professional stays light on
+        // purpose, and 2006-era game-portal fun mode never had a dark
+        // mode to begin with — light-wash denim is the real identity.
+        var theme = 'light';
+        document.documentElement.setAttribute('data-mode', mode);
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- ============ LOADING SCREEN ============ -->
+    <div class="loading-screen" id="loading-screen" aria-hidden="true">
+      <div class="mode-professional flex loading-content">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="loading-label">Loading</span>
+        <span class="loading-dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="mode-fun flex loading-content">
+        <span class="loading-label bubble-text">yourname.exe</span>
+        <span class="loading-sub handwritten">loading the vibes &#10022;</span>
+        <span class="loading-dots"><span></span><span></span><span></span></span>
+      </div>
+    </div>
+    <div id="sparkle-layer" aria-hidden="true"></div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="logo-link" href="./index.html" aria-label="Your Name — home">
+          <!-- Real licensed vector art (Vecteezy), cropped/angled bloom -->
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-word">Your Name</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary">
+          <a href="./work.html">Work</a>
+          <a href="./about.html">About</a>
+          <a href="./resume.html">Résumé</a>
+        </nav>
+
+        <div class="header-actions">
+          <span class="mode-fun toggle-hint inline-flex">
+            <span class="toggle-hint-text handwritten">grown-up me lives here</span>
+            <svg class="toggle-hint-arrow" viewBox="0 0 40 30" width="34" height="26" aria-hidden="true">
+              <path d="M2 10 C 14 4, 24 4, 32 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M24 8 L33 13 L24 19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <button class="icon-btn" data-mode-toggle aria-label="Switch to professional mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M3 13h18" />
+            </svg>
+          </button>
+          <button class="icon-btn nav-toggle" id="menu-open" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fun-mode status ticker — a Bratz-site/away-message vibe,
+         lives right under the nav so it announces the tone on load. -->
+    <div class="mode-fun">
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>NOW BUILDING: this exact page</span>
+          <span>★</span>
+          <span>STATUS: main character energy</span>
+          <span>★</span>
+          <span>MOOD: denim + glitter + tea</span>
+          <span>★</span>
+          <span>NOW BUILDING: this exact page</span>
+          <span>★</span>
+          <span>STATUS: main character energy</span>
+          <span>★</span>
+          <span>MOOD: denim + glitter + tea</span>
+          <span>★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-header">
+        <span class="logo-word">Your&nbsp;Name</span>
+        <button class="icon-btn" id="menu-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile primary">
+        <a href="./index.html">Home</a>
+        <a href="./work.html">Work</a>
+        <a href="./about.html">About</a>
+        <a href="./resume.html">Résumé</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <div class="mode-professional">
+          <a class="btn btn-primary" href="#" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" />
+            </svg>
+            Download résumé
+          </a>
+        </div>
+        <div class="mode-fun">
+          <span class="handwritten" style="font-size: var(--text-lg)">✧ under construction ✧</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ============ ABOUT ============ -->
+      <section id="about" style="padding-top: clamp(var(--space-24), 14vh, var(--space-32))">
+        <!-- Professional about -->
+        <div class="mode-professional">
+          <div class="container about-grid">
+            <div class="reveal">
+              <span class="eyebrow">About</span>
+              <h2>From spreadsheets to full-stack, with data as the throughline.</h2>
+              <div class="about-copy" style="margin-top: var(--space-6)">
+                <p>
+                  I spent <strong>4+ years</strong> in customer-facing data and process roles before deciding I
+                  wanted to build the tools instead of just working around their gaps. That instinct is what's
+                  pulling me from spreadsheets and dashboards toward full-stack development.
+                </p>
+                <p>
+                  Right now I'm working through a full-stack JavaScript path — <strong>React, Node.js/Express,
+                  SQL/Supabase, Next.js</strong> — while finishing a <strong>BS in Data Science</strong> at the
+                  University of Phoenix. I gravitate toward projects that connect the two: turning data into
+                  usable products, not just analysis that lives in a notebook.
+                </p>
+                <p>
+                  I'm looking for an entry-level software development or analytics engineering role where I can
+                  keep doing both — clean, reproducible analysis and shipping features from schema through
+                  deployment.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <div class="about-photo">
+                <span class="washi" style="top: -14px; right: 18%; transform: rotate(6deg)" aria-hidden="true"></span>
+                <img src="./assets/photos/sample-portrait.jpg" alt="Placeholder portrait — swap in your own photo" />
+                <span class="photo-caption">that&rsquo;s you!</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-value">4+</div>
+                  <div class="stat-label">Years of customer-facing data &amp; process experience</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">2027</div>
+                  <div class="stat-label">Expected BS, Data Science — University of Phoenix</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">3</div>
+                  <div class="stat-label">Full-stack apps designed schema-to-deploy</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">Py · SQL · JS</div>
+                  <div class="stat-label">Core languages across analysis and product work</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fun about -->
+        <div class="mode-fun">
+          <div class="container about-grid">
+            <div class="reveal">
+              <span class="eyebrow">About</span>
+              <h2 class="bubble-text">Dear diary, today i learned flexbox.</h2>
+              <div class="note-panel" style="margin-top: var(--space-6)">
+                <p>
+                  I'm working through <strong>roadmap.sh</strong>'s frontend path, one project at a time —
+                  calculators, quizzes, portfolios, the whole starter pack. This is where the fun ones live.
+                </p>
+                <p>
+                  Alongside that I'm finishing a <strong>BS in Data Science</strong> at the University of Phoenix,
+                  so the plan is data brain + frontend hands.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal" style="position: relative">
+              <span class="charm" style="top: -10px; left: 8%; transform: rotate(-10deg)" aria-hidden="true">⭐</span>
+              <span class="charm" style="bottom: 24%; right: 4%; transform: rotate(12deg)" aria-hidden="true">🍀</span>
+              <div class="about-photo" style="transform: rotate(-3deg)">
+                <span class="washi" style="top: -16px; right: 20%; transform: rotate(5deg)" aria-hidden="true"></span>
+                <img src="./assets/photos/sample-portrait.jpg" alt="Placeholder portrait — swap in your own photo" />
+                <span class="photo-caption handwritten">that&rsquo;s you, obviously</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-value">3</div>
+                  <div class="stat-label">roadmap.sh projects shipped so far</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">2027</div>
+                  <div class="stat-label">Expected BS, Data Science &mdash; University of Phoenix</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">&infin;</div>
+                  <div class="stat-label">Cups of tea consumed while debugging CSS</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">100%</div>
+                  <div class="stat-label">Sewing my own dresses on the weekend</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section id="skills" style="background: var(--color-surface-offset)">
+        <!-- Professional skills -->
+        <div class="mode-professional">
+          <div class="container">
+            <div class="section-head reveal">
+              <span class="eyebrow">Toolkit</span>
+              <h2>What I build with.</h2>
+            </div>
+
+            <div class="skills-grid">
+              <div class="skill-group reveal">
+                <h3>Languages &amp; Data</h3>
+                <div class="skill-chips">
+                  <span class="skill-chip">Python</span>
+                  <span class="skill-chip">R</span>
+                  <span class="skill-chip">SQL</span>
+                  <span class="skill-chip">JavaScript</span>
+                  <span class="skill-chip">TypeScript</span>
+                </div>
+              </div>
+              <div class="skill-group reveal">
+                <h3>Frontend</h3>
+                <div class="skill-chips">
+                  <span class="skill-chip">React</span>
+                  <span class="skill-chip">HTML/CSS</span>
+                  <span class="skill-chip">Tailwind CSS</span>
+                  <span class="skill-chip">Next.js (learning)</span>
+                </div>
+              </div>
+              <div class="skill-group reveal">
+                <h3>Backend &amp; Infra</h3>
+                <div class="skill-chips">
+                  <span class="skill-chip">Node.js/Express</span>
+                  <span class="skill-chip">SQLite</span>
+                  <span class="skill-chip">Supabase</span>
+                  <span class="skill-chip">REST APIs</span>
+                  <span class="skill-chip">Git/GitHub</span>
+                </div>
+              </div>
+              <div class="skill-group reveal">
+                <h3>Analysis &amp; Visualization</h3>
+                <div class="skill-chips">
+                  <span class="skill-chip">pandas</span>
+                  <span class="skill-chip">scikit-learn</span>
+                  <span class="skill-chip">Power BI</span>
+                  <span class="skill-chip">BigQuery</span>
+                  <span class="skill-chip">Excel</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fun skills -->
+        <div class="mode-fun">
+          <div class="container">
+            <div class="section-head reveal">
+              <span class="eyebrow">Toolkit</span>
+              <h2 class="bubble-text">Patches on my jacket.</h2>
+              <p>Every skill's a patch I've earned and pinned on.</p>
+            </div>
+
+            <div class="skill-sheet reveal">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">R</span>
+              <span class="skill-chip">SQL</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">React</span>
+              <span class="skill-chip">HTML/CSS</span>
+              <span class="skill-chip">Tailwind CSS</span>
+              <span class="skill-chip">Next.js (learning)</span>
+              <span class="skill-chip">Node.js/Express</span>
+              <span class="skill-chip">SQLite</span>
+              <span class="skill-chip">Supabase</span>
+              <span class="skill-chip">REST APIs</span>
+              <span class="skill-chip">Git/GitHub</span>
+              <span class="skill-chip">pandas</span>
+              <span class="skill-chip">scikit-learn</span>
+              <span class="skill-chip">Power BI</span>
+              <span class="skill-chip">BigQuery</span>
+              <span class="skill-chip">Excel</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE (professional mode only) ============ -->
+      <section id="experience" class="mode-professional">
+        <div class="container container--narrow">
+          <div class="section-head reveal">
+            <span class="eyebrow">Experience &amp; Education</span>
+            <h2>Where the customer-facing data work happens.</h2>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item reveal">
+              <div class="timeline-period">June 2026 — Present</div>
+              <div>
+                <div class="timeline-role">Customer Service Representative</div>
+                <div class="timeline-org">Aristocrat Interactive · Lansing, MI</div>
+                <p>
+                  Resolve multi-channel customer support inquiries for regulated lottery gaming products,
+                  troubleshooting technical issues across computers, smartphones, and tablets. Process and
+                  document account updates with the precision regulated gaming compliance demands.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <div class="timeline-period">Nov 2022 — May 2026</div>
+              <div>
+                <div class="timeline-role">Customer Service Associate</div>
+                <div class="timeline-org">Zoro US</div>
+                <p>
+                  Engineered automated tracking databases and spreadsheets with Google Apps Script and HTML,
+                  streamlining reporting and improving data accuracy. Developed SQL ETL pipelines and optimized
+                  dashboards that translated complex datasets into stakeholder-ready insights.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <div class="timeline-period">Expected June 2027</div>
+              <div>
+                <div class="timeline-role">BS, Data Science</div>
+                <div class="timeline-org">University of Phoenix · Phoenix, AZ</div>
+                <p>Relevant coursework: Statistical Analysis, Machine Learning, Database Systems, Data Visualization.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="mode-professional inline">&copy; 2026 Your Name. Template design &amp; concept by Samira Ray.</p>
+        <p class="mode-fun inline">&copy; 2026 Your Name. Made with glitter, denim, and semicolons &mdash; template by Samira Ray.</p>
+        <div class="footer-links">
+          <a href="mailto:you@example.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16v16H4V4Z" /><path d="m4 6 8 7 8-7" />
+            </svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M8 11v5M8 8v.01M12 16v-3a2 2 0 0 1 4 0v3M12 13v3" />
+            </svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path
+                d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.1.39-1.99 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.71 1.03 1.6 1.03 2.7 0 3.84-2.35 4.68-4.58 4.93.36.31.68.92.68 1.85v2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"
+              />
+            </svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Kaggle">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 3v18M6 12l7-6M6 12l7 6M13 12h5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js?v=26"></script>
+  </body>
+</html>
